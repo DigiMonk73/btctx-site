@@ -8,7 +8,7 @@
 <title>BitcoinTX: Bitcoin portfolio and tax tracker that runs on your own machine</title>
 <meta name="description" content="BitcoinTX keeps a double-entry ledger of your bitcoin, matches every sale to the coins it came from, and fills in IRS Form 8949 and Schedule D. Free and open source, for Mac, StartOS and Docker. No account, no cloud.">
 <meta property="og:title" content="BitcoinTX: Bitcoin taxes, worked out on your own machine">
-<meta property="og:description" content="Double-entry ledger, per-account FIFO lots, Form 8949 and Schedule D. Mac, StartOS and Docker. Free and open source.">
+<meta property="og:description" content="Double-entry ledger, per-wallet FIFO lots, Form 8949 and Schedule D. Mac, StartOS and Docker. Free and open source.">
 <meta property="og:image" content="https://digimonk73.github.io/btctx-site/img/dashboard.png">
 <meta property="og:url" content="https://digimonk73.github.io/btctx-site/">
 <meta name="twitter:card" content="summary_large_image">
@@ -201,7 +201,7 @@ figcaption { color: var(--muted); font-size: 0.875rem; margin-top: 10px; }
 .ln-qr { display: block; margin-top: 20px; width: 160px; height: 160px; border-radius: 8px; }
 .cmd pre { margin: 0; background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 14px 16px 52px; color: var(--text); font-size: 0.8125rem; line-height: 1.6; white-space: pre-wrap; word-break: break-all; }
 .copy { position: absolute; bottom: 8px; right: 8px; padding: 7px 14px; font-size: 0.8125rem; }
-.after { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; color: var(--text-2); font-size: 0.9375rem; }
+.after { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; color: var(--text-2); font-size: 0.9375rem; }
 .after h3 { margin-bottom: 6px; color: var(--text); }
 
 footer { border-top: 1px solid var(--border); padding: 40px 0 56px; color: var(--muted); font-size: 0.875rem; }
@@ -301,9 +301,9 @@ footer a:hover { color: var(--text); }
     <div class="wrap">
       <div class="section-head">
         <h2 id="look">Your whole stack, one screen.</h2>
-        <p>Bank, exchange and cold-storage balances, what your coins cost, what you've gained, and what you earned in bitcoin.</p>
+        <p>What your banks, exchanges and wallets hold, what your coins cost, what you've gained, and what you earned in bitcoin.</p>
       </div>
-      <figure class="shot"><img src="img/dashboard.png" width="2940" height="1734" alt="BitcoinTX dashboard: account balances, total BTC, cost basis, unrealized and realized gains, income and fees" loading="lazy"></figure>
+      <figure class="shot"><img src="img/dashboard.png" width="2940" height="1734" alt="BitcoinTX dashboard: what each bank, exchange and wallet holds, total BTC, cost basis, unrealized and realized gains, income and fees" loading="lazy"></figure>
       <div class="shot-row">
         <figure><div class="shot"><img src="img/transactions.png" width="2940" height="1734" alt="Transactions list showing sells with their gain and holding period" loading="lazy"></div><figcaption>Every transaction, with the gain and holding period of each sale.</figcaption></figure>
         <figure><div class="shot"><img src="img/reports.png" width="2940" height="1734" alt="Reports page: complete tax report, IRS forms, transaction history" loading="lazy"></div><figcaption>Pick a tax year and export the forms.</figcaption></figure>
@@ -316,17 +316,20 @@ footer a:hover { color: var(--text); }
       <div class="section-head">
         <h2 id="features-h">What it does</h2>
         <p>Built for bitcoin only, and for the way bitcoiners actually move coins: buy on an exchange, withdraw to cold storage, spend or sell later.</p>
-        <p class="warn"><strong>⚠ Important: one wallet, one exchange.</strong> BitcoinTX tracks one self-custody wallet and one exchange account. Since 2025, IRS rules require cost basis to be figured wallet by wallet and account by account, so if you use multiple wallets or exchange accounts, BitcoinTX's gains can differ from what the rules give: keep separate records for each, or ask your tax preparer. Multiple wallets and exchanges, each with its own lots, are planned for BitcoinTX 2.0.</p>
+        <p class="warn"><strong>⚠ Important: add each wallet and exchange.</strong> Add each wallet, exchange and bank you use in Settings, under Wallets, exchanges and banks. From 2025, cost basis is figured wallet by wallet and account by account; unless you identify the coins you sell, first in, first out within each, by the date first acquired (Treas. Reg. §1.1012-1(j)). Cost basis is per-wallet FIFO: each wallet and exchange uses its own oldest coins first for a sale, spend or transfer, unless you choose other coins in one of your own wallets. If you kept multiple wallets or exchanges together in BitcoinTX 1.x, years before you added them were figured together: ask a tax professional whether an earlier return needs a change.</p>
       </div>
 
       <div class="group">
         <h3>Record<span>Enter what happened once; the ledger works out the rest.</span></h3>
         <div class="items">
-          <div><h3>Five kinds of transaction</h3><p>Deposit, withdrawal, transfer, buy and sell, across your bank, exchange cash, exchange bitcoin and your own wallet. Every one is a balanced double entry.</p></div>
-          <div><h3>FIFO lots per account</h3><p>Each sale uses the oldest coins in that account. Moving coins to cold storage keeps their purchase date and cost, so the holding clock and the basis travel with them. Coins you already owned, or received as a gift, can keep the date they were first acquired. Inherited bitcoin takes its value on the date of death and is always long-term.</p></div>
-          <div><h3>Network fees handled</h3><p>The on-chain fee of a transfer or withdrawal is recorded as its own small disposal, valued at the price when its hour began. A spend's fee also comes off what the spend brought, and a consolidation within your wallet records just its fee.</p></div>
-          <div><h3>Backdate freely</h3><p>Every add, edit or delete recalculates the whole ledger in date order, so a forgotten purchase from two years ago lands in the right place.</p></div>
-          <div><h3>Imports</h3><p>River's CSV export, a generic CSV to start a new ledger, or an AI assistant that turns emails and wallet histories into entries.</p></div>
+          <div><h3>Your wallets, exchanges and banks</h3><p>Add each one you use, by the name you know it by, and rename or hide it whenever you like. Each wallet and each exchange keeps its own coins.</p></div>
+          <div><h3>Five kinds of transaction</h3><p>Deposit, withdrawal, transfer, buy and sell, by your accounts' names. Every one is a balanced double entry.</p></div>
+          <div><h3>Per-wallet FIFO</h3><p>Each wallet and exchange uses its own oldest coins first for a sale, spend or transfer, unless you choose other coins in one of your own wallets. A transfer between your accounts keeps each lot's purchase date and cost, so the holding clock and the basis travel with them. Coins you already owned, or received as a gift, can keep the date they were first acquired. Inherited bitcoin takes its value on the date of death and is always long-term.</p></div>
+          <div><h3>Choose which coins leave a wallet</h3><p>In one of your own wallets you can choose, purchase by purchase, which coins leave, if you chose them by the time they left and your records from then show which purchases they were. Otherwise the oldest count as leaving first. A tax professional can tell you whether your records are enough. An exchange's coins leave oldest first: BitcoinTX doesn't record a choice made at an exchange.</p></div>
+          <div><h3>Network fees handled</h3><p>The on-chain fee of a transfer or withdrawal is recorded as its own small disposal, valued at the price when its hour began. A spend's fee also comes off what the spend brought, and a consolidation within a wallet records just its fee.</p></div>
+          <div><h3>Backdate freely</h3><p>Every edit or deletion, and every entry dated before your latest one, recalculates the whole ledger in date order, so a forgotten purchase from two years ago lands in the right place.</p></div>
+          <div><h3>Earlier tax years ask first</h3><p>A save that would change the figures of a tax year before this one, which you may already have filed, shows which years and what changes, and saves only when you say so, with a copy made first.</p></div>
+          <div><h3>Imports</h3><p>An exchange's own CSV export into a ledger in use, ready-made for River, Coinbase, Kraken, Strike, Swan and Cash App, or any other once you match its columns; the preview leaves out what's already recorded. All but River's follow the exchange's published format and haven't yet been checked against a real export, so check the preview against your file. BitcoinTX's own CSV to start a new ledger, or an AI assistant that turns emails and wallet histories into entries.</p></div>
           <div><h3>Income at its real value</h3><p>Bitcoin earned as pay, interest, mining, staking or bonuses is valued at the price when its hour began, which is both its cost basis and the income you report. Sats-back for spending is valued the same way, as a rebate, not income.</p></div>
         </div>
       </div>
@@ -335,8 +338,8 @@ footer a:hover { color: var(--text); }
         <h3>File<span>The official forms, filled in, for you and your preparer to check and file.</span></h3>
         <div class="items">
           <div><h3>Form 8949 and Schedule D</h3><p>The official IRS PDFs, filled in and flattened, one sheet per box, with totals carried to the right Schedule D lines. Until the IRS publishes next year's final forms, a preview on its drafts, marked DRAFT — DO NOT FILE.</p></div>
-          <div><h3>1099-DA boxes</h3><p>From tax year 2025, exchange sales go in the boxes for Form 1099-DA. If your broker's form says something different for a sale, record that on the sale and the box follows.</p></div>
-          <div><h3>Complete tax report</h3><p>One PDF for you or your preparer: the year's key figures on the cover, a one-page summary with each Form 8949 box, its Schedule D line and the answer to Form 1040's digital asset question, then every sale, income, gift and holding, with rebates in a table of their own. A “Using these forms” page tells your preparer what's filled in on the forms, what's left blank, and why. Your transaction history comes as a spreadsheet or a PDF.</p></div>
+          <div><h3>Form 1099-DA, exchange by exchange</h3><p>From tax year 2025, an exchange's sales go in the boxes for a Form 1099-DA. An exchange you mark as sending none goes in the boxes for no broker form. If your broker's form says something different for a sale, record that on the sale and the box follows.</p></div>
+          <div><h3>Complete tax report</h3><p>One PDF for you or your preparer: the year's key figures on the cover, a one-page summary with each Form 8949 box, its Schedule D line and the answer to Form 1040's digital asset question, then every sale, income, gift and holding, naming the account of each disposal and lot, with rebates in a table of their own and the coins you chose. “Sales by exchange” adds up each exchange's sales to set beside its 1099-DA. A “Using these forms” page tells your preparer what's filled in on the forms, what's left blank, and why. Your transaction history comes as a spreadsheet or a PDF.</p></div>
           <div><h3>Your tax timezone</h3><p>Decides which year a late-night December 31 sale belongs to, the dates on the forms, and the day a holding turns long-term: after one full year, as the IRS counts it.</p></div>
         </div>
       </div>
@@ -344,9 +347,9 @@ footer a:hover { color: var(--text); }
       <div class="group">
         <h3>Check<span>See what's off before it reaches a form.</span></h3>
         <div class="items">
-          <div><h3>Ledger review</h3><p>A read-only list of entries worth a second look: a spend saved at $0, a buy or deposit with no cost basis, an income, rebate, gift or donation with no value, values priced at the day's price that the hour would change, and every figure a recalculation would change; then, as a reminder, My BTC and Gift deposits without their original date.</p></div>
+          <div><h3>Ledger review</h3><p>A read-only list of entries worth a second look, each with its accounts: a spend saved at $0, a buy or deposit with no cost basis, an income, rebate, gift or donation with no value, values priced at the day's price that the hour would change, and every figure a recalculation would change; then, as reminders, My BTC and Gift deposits without their original date, and exchange sales your Form 1099-DA may show differently.</p></div>
           <div><h3>Hourly price history</h3><p>Hourly prices from 2013 are kept on your machine, from one download checked against fingerprints that come with BitcoinTX, when you allow public price sites. Nothing is ever valued at today's price or at $0 by accident: with no price, BitcoinTX asks you to type it.</p></div>
-          <div><h3>Encrypted backups</h3><p>Download the whole database as a password-protected backup and restore it on any install. Upgrades and Delete All keep a copy of the database first.</p></div>
+          <div><h3>Encrypted backups</h3><p>Download the whole database as a password-protected backup and restore it on an install of the same version or newer; 2.0 restores a 1.x backup too, and 1.x refuses a 2.0 backup. An update, a restore, a confirmed change to an earlier tax year, Delete All and an AI's changes each keep a copy of the database first.</p></div>
         </div>
       </div>
 
@@ -366,21 +369,21 @@ footer a:hover { color: var(--text); }
     <div class="wrap">
       <div>
         <h2 id="ai-h">Or just describe it to an AI.</h2>
-        <p class="lede">Make AI your bookkeeping assistant. Paste an exchange email or a wallet's history, or just say what happened, and it enters the transactions and answers questions about your ledger. Use any AI app that supports MCP: a cloud assistant, or a model you run yourself for full privacy.</p>
+        <p class="lede">Optional, and off until you turn it on. Make AI your bookkeeping assistant: paste an exchange email or a wallet's history, or just say what happened, and it enters the transactions and answers questions about your ledger, naming your accounts as you named them and asking which one when more than one fits. Use any AI app that supports MCP: a cloud assistant, or a model you run yourself for full privacy.</p>
         <ul class="prompts" aria-label="Example requests">
           <li>Here's my exchange email: "You bought 0.00231 BTC for $150.00 (fee $1.49) on Mar 3"</li>
-          <li>I moved everything from the exchange to my hardware wallet on March 10, network fee 1,800 sats</li>
+          <li>I moved everything from Kraken to my Coldcard on March 10, network fee 1,800 sats</li>
           <li>Got paid 250k sats for a logo design on May 2, straight to cold storage</li>
         </ul>
         <p class="warn"><strong>Pick the model with care.</strong> The AI's model reads what BitcoinTX hands it and whatever you paste. With a cloud AI such as Claude or Grok, that goes to the provider. To keep it on your computer, use an app that runs a local model, such as LM Studio or Goose with Ollama.</p>
         <ul class="plain">
           <li>Works with Claude Desktop, Claude Code, Grok Build, LM Studio, Goose and other MCP apps.</li>
           <li>Settings has a setup prompt: paste it into your AI app and it sets itself up.</li>
-          <li>AI access is off until you turn it on, and the AI uses a key you can revoke, never your password. The key can read and enter transactions; it can't log in, restore a backup or delete everything.</li>
+          <li>AI access is off until you turn it on, and the AI uses a key you can revoke, never your password. The key can read your ledger and add, edit or delete transactions; it can't log in, restore a backup or delete everything.</li>
           <li>The connector (btctx-mcp on PyPI) is pinned to your BitcoinTX version, so nothing new is fetched behind your back.</li>
         </ul>
       </div>
-      <figure><div class="shot"><img src="img/settings.png" width="1732" height="1572" alt="Settings: Connect an AI Assistant, with the privacy note, the AI access switch and the setup prompt" loading="lazy"></div><figcaption>Settings, Connect an AI Assistant, in the Mac app.</figcaption></figure>
+      <figure><div class="shot"><img src="img/settings.png" width="1732" height="1474" alt="Settings: Connect an AI Assistant, with the privacy note, the AI access switch and the setup prompt" loading="lazy"></div><figcaption>Settings, Connect an AI Assistant, in the Mac app.</figcaption></figure>
     </div>
   </section>
 
@@ -389,7 +392,7 @@ footer a:hover { color: var(--text); }
       <div class="section-head">
         <h2 id="download-h">Download</h2>
         <p>Every download below is the latest release. What changed: <a href="https://github.com/DigiMonk73/BTCTX-MCP/releases/latest">release notes</a>.</p>
-        <p>BitcoinTX 1.x is the stable version: it gets maintenance updates (bug and security fixes, each year's IRS forms, the price history). Big new features go into BitcoinTX 2.0, now in the works, with multiple wallets, exchanges and bank accounts. No dates promised.</p>
+        <p>BitcoinTX 2.0 is the current version, with multiple wallets, exchanges and bank accounts. BitcoinTX 1.x gets no more fixes; its last release, <a href="https://github.com/DigiMonk73/BTCTX-MCP/releases/tag/v1.2.10">1.2.10</a>, stays downloadable.</p>
       </div>
       <div class="platforms">
         <div class="platform mac">
@@ -411,8 +414,8 @@ footer a:hover { color: var(--text); }
             <a class="btn btn-secondary" href="https://github.com/DigiMonk73/BTCTX-MCP/releases/latest/download/btctx.s9pk">Download .s9pk</a>
           </div>
           <ol>
-            <li>Start9 publishes each release first to its Community Beta registry, then, once tested there, to its Community Registry. In StartOS, open Marketplace, click Switch and choose Community Registry (<code>https://community-registry.start9.com</code>); to get each release as soon as it's out, add <code>https://community-beta-registry.start9.com</code> instead (<a href="https://docs.start9.com/start-os/alternative-registries.html">Start9's guide</a>). Then choose BitcoinTX and click Install. New versions show in the Updates tab.</li>
-            <li>Or sideload it: download btctx.s9pk above and upload it under Sideload.</li>
+            <li>Start9 publishes each release first to its Community Beta registry, then, once tested there, to its Community Registry, which can be a version behind. In StartOS, open Marketplace, click Switch and choose Community Registry (<code>https://community-registry.start9.com</code>); to get each release as soon as it's out, add <code>https://community-beta-registry.start9.com</code> instead (<a href="https://docs.start9.com/start-os/alternative-registries.html">Start9's guide</a>). StartOS 0.4.1 and later block what only Community Beta's build key has signed: to install from there, turn on Start9 Alpha for service packages under System &gt; Trusted keyrings (<a href="https://docs.start9.com/start-os/trusted-keys.html">Start9's guide</a>). Then choose BitcoinTX and click Install. New versions show in the Updates tab.</li>
+            <li>Or sideload it: download btctx.s9pk above and upload it under Sideload. StartOS 0.4.1 and later ask &ldquo;Install untrusted software?&rdquo;, because the file is signed with BitcoinTX's own key, not one your server trusts: <a href="https://github.com/DigiMonk73/BTCTX-MCP#install">check the file</a>, then choose Install anyway.</li>
             <li>Run Set Login Credentials (it shows your login once: keep it), then Price Source &amp; Privacy: your own Mempool, public price sites (optionally through Tor), Nobody, or decide in BitcoinTX.</li>
             <li>Start the service and open its Web UI.</li>
             <li>Package source: <a href="https://github.com/Start9-Community/BTCTX-StartOS">Start9-Community/BTCTX-StartOS</a>.</li>
@@ -427,14 +430,15 @@ footer a:hover { color: var(--text); }
           </div>
           <ol>
             <li>Open http://localhost:8080. It's reachable from this computer only: for other devices, put it behind HTTPS (a reverse proxy such as Caddy).</li>
-            <li>Your data lives in the btctx-data volume. Pin a version with :vX.Y.Z.</li>
+            <li>Your data lives in the btctx-data volume. :latest follows each release: pin a version with :vX.Y.Z (:v1.2.10 stays on 1.x).</li>
             <li>BitcoinTX runs in the container as its own user, never as root.</li>
           </ol>
         </div>
       </div>
       <div class="after">
-        <div><h3>First run</h3><p>A new Mac or Docker install starts with the login admin / password, and the first screen has you set your own before anything else. The Mac app needs no code; Docker also asks for a one-time setup code, shown by docker logs and saved as setup-code.txt in /data. On StartOS, Set Login Credentials creates your login and shows it once.</p></div>
-        <div><h3>Upgrading</h3><p>Install the new version over the old one. It upgrades your database by itself and keeps a copy of the old one. Then open Settings, Ledger Review: it lists every figure a recalculation would change, and you run Recalculate Ledger when you agree. If you use the AI connector, change btctx-mcp== to the new version in your AI app's settings and restart the AI app.</p></div>
+        <div><h3>First run</h3><p>A new Mac or Docker install starts with the login admin / password, and the first screen has you set your own before anything else. The Mac app's window fills in its one-time setup code; Docker asks you for it, shown by docker logs and saved as setup-code.txt in /data. On StartOS, Set Login Credentials creates your login and shows it once. Then choose where prices come from (your own Mempool, public price sites, or Nobody) and add each wallet, exchange and bank you use in Settings.</p></div>
+        <div><h3>Upgrading</h3><p>Download an encrypted backup first. Then install the new version over the old one: it upgrades your database by itself and keeps a copy of the old one. Open Settings, Ledger Review: it lists every figure a recalculation would change, and you run Recalculate Ledger when you agree. If you use the AI connector, change btctx-mcp== to the new version in your AI app's settings and restart the AI app.</p></div>
+        <div><h3>From 1.x to 2.0</h3><p>Before you update, download BitcoinTX's backup; on StartOS also make a StartOS backup and keep it, since it's your way back: a later backup to the same drive replaces it, so back 2.0 up to another drive. Docker's :latest moves to 2.0 with no prompt, so back up before you pull it. Every transaction keeps its account. Coming from 1.2.10, your tax figures don't change, except in a ledger started before 0.9.2 (Ledger Review lists those rows). From an older 1.x, that version's fixes apply too: start with <a href="https://github.com/DigiMonk73/BTCTX-MCP/releases/tag/v1.2.10">1.2.10's notes</a>. BitcoinTX keeps a copy of your 1.x database, so its data takes about twice the space. Then add your other wallets, exchanges and banks, set each exchange's Form 1099-DA switch, move coins into each with a Transfer dated when they really moved, and update the AI connector. What you enter in 2.0 can't go back to 1.x: the README has <a href="https://github.com/DigiMonk73/BTCTX-MCP#from-1x-to-20">the steps</a> and <a href="https://github.com/DigiMonk73/BTCTX-MCP#going-back-to-1x">the way back</a>.</p></div>
         <div><h3>From source</h3><p>Python 3.11+ and Node.js 22.13+. Instructions in the <a href="https://github.com/DigiMonk73/BTCTX-MCP#from-source">README</a>.</p></div>
       </div>
     </div>
